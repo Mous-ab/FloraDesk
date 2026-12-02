@@ -17,7 +17,53 @@
         </div>
     </header>
 
-    <main></main>
+    <main class="container mx-auto p-4 md:p-6 space-y-6 flex-grow">
+
+        <!--Section KPIs-->
+        <section aria-label="Indicateurs clés" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+
+            <article class="bg-white p-4 rounded-lg shadow border-l-4 border-green-500">
+                <h2 class="text-sm text-gray-500 font-semibold">Références totales</h2>
+                <p id="kpi-references" class="text-3xl font-bold text-green-700">0</p>
+            </article>
+
+            <article class="bg-white p-4 rounded-lg shadow border-l-4 border-blue-500">
+                <h2 class="text-sm text-gray-500 font-semibold">Quantité totale</h2>
+                <p id="kpi-quantity" class="text-3xl font-bold text-blue-700">0</p>
+            </article>
+
+            <article class="bg-white p-4 rounded-lg shadow border-l-4 border-orange-500">
+                <h2 class="text-sm text-gray-500 font-semibold">Valeur totale</h2>
+                <p id="kpi-value" class="text-3xl font-bold text-orange-700">0 DH</p>
+            </article>
+
+        </section>
+
+        <!--Grille Météo et le Formulaire-->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+            <!--Météo-->
+            <section aria-label="Météo de la pépinière" class="bg-white p-6 rounded-lg shadow">
+                <h2 class="text-xl font-bold mb-4">Météo de la pépinière</h2>
+                <div class="text-gray-400 italic text-center py-4">Widget en cours de développement...</div>
+            </section>
+
+            <!--Formulaire-->
+            <section aria-label="Ajouter une plante" class="bg-white p-6 rounded-lg shadow">
+                <h2 class="text-xl font-bold mb-4">Ajouter une plante</h2>
+                <div class="text-gray-400 italic text-center py-4">Formulaire en cours de développement....</div>
+            </section>
+        </div>
+
+        <section aria-label="Filtres et recherche" class="bg-white p-4 rounded-lg shadow">
+            <div class="text-gray-400 italic text-center py-4">Recherche, filtre et tri en cours de développement</div>
+        </section>
+
+        <section aria-label="Inventaire des plantes">
+            <div id="plants-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl: grid-cols-4 gap-6"></div>
+        </section>
+
+    </main>
 
     <footer class="bg-white text-center p-4 mt-10 shadow-inner">
         <p class="text-sm text-gray-500">&copy; 2026 FloraDesk. Tous droits réservés.</p>

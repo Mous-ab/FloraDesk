@@ -45,7 +45,16 @@
             <!--Météo-->
             <section aria-label="Météo de la pépinière" class="bg-white p-6 rounded-lg shadow">
                 <h2 class="text-xl font-bold mb-4">Météo de la pépinière</h2>
-                <div class="text-gray-400 italic text-center py-4">Widget en cours de développement...</div>
+                <div class="flex gap-2 mb-4">
+                    <label for="city-input" class="sr-only">Saisir une ville</label>
+                    <input type="text" id="city-input" placeholder="ex: Rabat, Agadir..." class="border p-2 rounded w-full focus:ring-2 focus:ring-green-500 outline-none">
+                    <button type="button" id="search-weather-btn" class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700 transition">Chercher</button>
+                </div>
+
+                <!--Zone d'affichage météo-->
+                <div id="weather-display" class="min-h-[100px] flex flex-col items-center justify-center bg-gray-50 rounded border border-dashed">
+                    <p class="text-gray-400">Sélectionnez une ville pour voir la météo</p>
+                </div>
             </section>
 
             <!--Formulaire-->

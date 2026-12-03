@@ -95,3 +95,29 @@ export function updateKPIs(kpis) {
 
     document.getElementById('kpi-value').textContent = kpis.totalValue.toFixed(2) + ' DH';
 }
+
+// Fontion pour afficher les erreurs de validation
+export function displayFormErrors(errors) {
+    // les anciennes erreurs sont cachées
+    document.querySelectorAll('.error-message').forEach(el => el.remove());
+    document.querySelectorAll('.border-red-500').forEach(el => el.classList.remove('border-red-500'));
+
+    // On parcourt les erreurs et on les affiches sous les champs
+    for (const [field, message] of Object.entries(errors)) {
+        const input = document.getElementById(`plant-${field}`);
+        if (input) {
+            const errorDiv = document.createElement('p');
+            errorDiv.className = 'error-message test-red-500 test-xs mt-1';
+            errorDiv.textContent = message;
+            input.parentElement.appendChild(errorDiv);
+            input.classList.add('border-red-500'); // border en rouge
+        }
+    }
+}
+
+// Fonction pour vider le formulaire
+export function resetPlantForm() {
+    document.getElementById('plant-form').reset();
+    document.querySelectorAll('.error-message').forEach(el => el.remove());
+    document.querySelectorAll('.border-red-500').forEach(el => el.classList.remove('border-red-500'));
+}

@@ -1,5 +1,5 @@
-import { openModal, closeModal, displayPlants, updateKPIs } from "./ui.js";
-import { calculateKPIs, filterAndSortPlants } from "./main.js";
+import { openModal, closeModal, displayPlants, updateKPIs, displayFormErrors, resetPlantForm } from "./ui.js";
+import { calculateKPIs, filterAndSortPlants, validatePlantData } from "./main.js";
 
 let plantsData = [];
 
@@ -57,3 +57,47 @@ categoryFilter.addEventListener('change', renderApp); // declenchée à chaque l
 sortOrder.addEventListener('change', renderApp);
 
 loadPlants();
+
+const plantForm = document.getElementById('plant-form');
+
+plantForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    // Je recupere les valeurs du formulaire
+    const newPlant = {
+        name: document.getElementById('plant-name').value.trim(),
+        scientificName: document.getElementById('plant-scientific-name').value,
+        category: document.getElementById('plant-category').value,
+        exposition: document.getElementById('plant-exposition').value,
+        quantity: document.getElementById('plant-quantity').value,
+        price: document.getElementById('plant-price').value,
+        image: document.getElementById('plant-image').value.trim()
+    };
+
+    // Je valide avec Regex
+    const errors = validatePlantData(newPlant);
+
+    if (Object.keys(errors).length > 0) {
+        // Si erreurs, on les affiche et on arrête
+        displayFormErrors(errors);
+        return;
+    }
+
+    // Si tout va bien; je crées la plante avec un ID unique
+    newPlant.id = crypto.randomUUID();
+
+    // je convertis les chaines en nombre pour les calculs
+    newPlant.quantity = parseInt(newPlant.quantity);
+    newPlant.price = parseFloat(newPlant.price);
+
+    // Je l'ajoute au tableau global
+    plantsData.push(newPlant);
+
+    // Je mets tout à jour
+    renderApp();
+    updateKPIs(calculateKPIs(plantsData));
+    resetPlantForm();
+    closeModal();
+
+    console.log("Nouvelle plante ajoutée :", newPlant);
+});

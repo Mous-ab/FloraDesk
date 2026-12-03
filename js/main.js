@@ -42,3 +42,35 @@ export function filterAndSortPlants(plants, searchTerm, category, sortBy) {
 
     return result;
 }
+
+export function validatePlantData(plant) {
+    const errors = {};
+
+    // Regex pour le nom : au moins 2 caractéres
+    const nameRegex = /^[a-zA-ZÀ-ÿ\s-]{2,50}$/;
+    if (!nameRegex.test(plant.name)) {
+        errors.name = "Le nom doit contenir au moins 2 lettres (pas de chiffres).";
+    }
+
+    // Regex pour le prix : nombre positif, entier ou avec 1 ou 2 déciamles
+    const priceRegex = /^\d+(\.\d{1,2})?$/;
+    if(!priceRegex.test(plant.price) || parseFloat(plant.price) <= 0) {
+        errors.price = "Le prix doit être un nombre psoitif valide (ex: 15 ou 15.50).";
+    }
+
+    // Regex pour la quantité : uniquement des chiffres entiers
+    const quantityRegex = /^\d+$/;
+    if (!quantityRegex.test(plant.quantity) || parseInt(plant.quantity) < 0) {
+        errors.quantity = "La quantité doit être un entier positif.";
+    }
+
+    // validation de l'url
+    if (plant.image && plant.image.trim() != '') {
+        const urlRegex = /^(https?:\/\/)?([\da-z\.-]+)\.([a-z\.]{2,6})([\/\w \.-]*)*\/?$/;
+        if (!urlRegex.test(plant.image)) {
+            errors.image = "L'URL de l'image n'est pas valide."
+        }
+    }
+
+    return errors; // retourner un objet avec les erreurs et qui est vide si tout est bon
+}

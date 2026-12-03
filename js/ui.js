@@ -88,3 +88,10 @@ export function displayPlants(plants) {
         grid.innerHTML += cardHTML;
     });
 }
+
+export function updateKPIs(kpis) {
+    document.getElementById('kpi-references').textContent = kpis.totalReferences;
+    document.getElementById('kpi-quantity').textContent = kpis.totalQuantity;
+
+    document.getElementById('kpi-value').textContent = kpis.totalValue.toFixed(2) + ' DH';
+}

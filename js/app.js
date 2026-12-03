@@ -1,5 +1,5 @@
+import { openModal, closeModal, displayPlants, updateKPIs } from "./ui.js";
 import { calculateKPIs } from "./main.js";
-import { openModal, closeModal, displayPlants } from "./ui.js";
 
 let plantsData = [];
 
@@ -17,6 +17,8 @@ async function loadPlants() {
 
         displayPlants(plantsData);
 
+        const kpis = calculateKPIs(plantsData);
+        updateKPIs(kpis);
 
     } catch (error) {
         console.error("Erreur", error.message);

@@ -28,7 +28,7 @@ export function displayPlants(plants) {
         const imageUrl = plant.image ? plant.image : 'https://via.placeholder.com/400x300?text=pas+d\'image';
 
         //Gestion du Badge
-        const stockBadge = plant.quantity <= 5
+        const stockBadge = plant.quantity <= 3
             ? `<span class="absolute top-2 right-2 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded shadow">Stock Critique</span>`
             : '';
         

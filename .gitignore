@@ -1,0 +1,12 @@
+# Dependencies
+node_modules/
+
+# Fichiers de l'IDE (VS Code)
+.vscode/
+
+# Fichiers système (Mac/Windows)
+.DS_Store
+Thumbs.db
+
+# Fichiers de log
+*.log

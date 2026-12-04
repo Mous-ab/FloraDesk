@@ -1,6 +1,7 @@
 // J'importe les fonctions dont j'ai besoin depuis les autres fichiers js
 import { openModal, closeModal, displayPlants, updateKPIs, displayFormErrors, resetPlantForm, fillFormForEdit } from "./ui.js";
 import { calculateKPIs, filterAndSortPlants, validatePlantData } from "./main.js";
+import { getCoordinates, getWeather } from "./api-meteo.js";
 
 let plantsData = [];
 let editingPlantID = null; // Variable pour savoir si on modifie
@@ -161,5 +162,26 @@ plantsGrid.addEventListener('click', (e) => {
 
             console.log("Plante supprimé. ID:", plantId);
         }
+    }
+});
+
+const WeatherBtn = document.getElementById('search-Weather-btn');
+const cityInput = document.getElementById('city-input');
+const WeatherDisplay = document.getElementById('Weather-display');
+
+WeatherBtn.addEventListener('click', async () => {
+    const city = cityInput.value.trim();
+
+    if (!city) {
+        WeatherDisplay.innerHTML = `<p class="text-red-500">Vueillez saisir une ville.</p>`;
+        return;
+    }
+
+    WeatherDisplay.innerHTML = `<p class="text-gray-500 animate-pulse">Chargement de la météo...</p>`;
+
+    try {
+
+    } catch (error) {
+        WeatherDisplay.innerHTML = `<p class="text-red-500 font-bold">${error.message}</p>`;
     }
 });

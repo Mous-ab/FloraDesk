@@ -1,8 +1,9 @@
 // J'importe les fonctions dont j'ai besoin depuis les autres fichiers js
-import { openModal, closeModal, displayPlants, updateKPIs, displayFormErrors, resetPlantForm } from "./ui.js";
+import { openModal, closeModal, displayPlants, updateKPIs, displayFormErrors, resetPlantForm, fillFormForEdit } from "./ui.js";
 import { calculateKPIs, filterAndSortPlants, validatePlantData } from "./main.js";
 
 let plantsData = [];
+let editingPlantID = null; // Variable pour savoir si on modifie
 
 // Je vise l'input de recher pour pouvoir le manipuler
 const searchInput = document.getElementById('search-input');
@@ -72,6 +73,7 @@ plantForm.addEventListener('submit', (e) => {
 
     // Je recupere les valeurs du formulaire
     const newPlant = {
+
         name: document.getElementById('plant-name').value.trim(),
         scientificName: document.getElementById('plant-scientific-name').value,
         category: document.getElementById('plant-category').value,
@@ -87,26 +89,40 @@ plantForm.addEventListener('submit', (e) => {
     if (Object.keys(errors).length > 0) {
         // Si erreurs, on les affiche et on arrête
         displayFormErrors(errors);
+
         return;
     }
 
-    // Si tout va bien; je crées la plante avec un ID unique
-    newPlant.id = crypto.randomUUID();
+    // Nouveau : Gestion de l'ajout ou de la modification
+    if (editingPlantID) {
+        // Mode Modification
+        const index = plantsData.findIndex(p => String(p.id) === String(editingPlantID));
 
-    // je convertis les chaines en nombre pour les calculs
-    newPlant.quantity = parseInt(newPlant.quantity);
-    newPlant.price = parseFloat(newPlant.price);
+        if (index !== -1) {
+            newPlant.id = editingPlantID; // On garde le même ID
+            newPlant.quantity = parseInt(newPlant.quantity);
+            newPlant.price = parseFloat(newPlant.price);
+            plantsData[index] = newPlant; // Je remplace l'ancienne plante
+            console.log("Plante modifiée :", newPlant);
+        }
+    } else {
+        // Mode Ajout
+        newPlant.id = crypto.randomUUID();
+        newPlant.quantity = parseInt(newPlant.quantity);
+        newPlant.price = parseFloat(newPlant.price);
+        plantsData.push(newPlant);
+        console.log("Nouvelle plante ajoutée :", newPlant);
+    }
 
-    // Je l'ajoute au tableau global
-    plantsData.push(newPlant);
+    // Je reinitialise l'etat d'edition
+    editingPlantID = null;
+    document.querySelector('#plant-modal h2').textContent = "Ajouter une plante"; // Je remet le titre
 
     // Je mets tout à jour
     renderApp();
     updateKPIs(calculateKPIs(plantsData));
     resetPlantForm();
     closeModal();
-
-    console.log("Nouvelle plante ajoutée :", newPlant);
 });
 
 const plantsGrid = document.getElementById('plants-grid');
@@ -114,6 +130,20 @@ const plantsGrid = document.getElementById('plants-grid');
 plantsGrid.addEventListener('click', (e) => {
     // Je verifie si l'element est un bouton de suppression
     const deleteBtn = e.target.closest('.delete-btn');
+
+    //Je geres le bouton Modifier
+    const editBtn = e.target.closest('.edit-btn');
+
+    if (editBtn) {
+        const plantId = editBtn.getAttribute('data-id');
+        const plantToEdit = plantsData.find(p => p.id === plantId);
+
+        if (plantToEdit) {
+            editingPlantID = plantId; // Je sauvegarde l'ID
+            fillFormForEdit(plantToEdit); // Je remplit le formulaire
+            openModal(); // J'ouvre la modale
+        }
+    }
 
     if (deleteBtn) {
         const plantId = deleteBtn.getAttribute('data-id');

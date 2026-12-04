@@ -70,7 +70,8 @@ export function validatePlantData(plant) {
 
     // validation de l'url
     if (plant.image && plant.image.trim() != '') {
-        const urlRegex = /^(https?:\/\/)?([\da-z\.-]+)\.([a-z\.]{2,6})([\/\w \.-]*)*\/?$/;
+        // const urlRegex = /^(https?:\/\/)?([\da-z\.-]+)\.([a-z\.]{2,6})([\/\w \.-]*)*\/?$/;
+        const urlRegex = /^https?:\/\/[^\s\/?#.]+\.[^\s"'<>]+$/i;
         if (!urlRegex.test(plant.image)) {
             errors.image = "L'URL de l'image n'est pas valide."
         }

@@ -72,7 +72,7 @@ export function displayPlants(plants) {
                         </div>
                         <div class="flex gap-2">
                             <!-- Boutons avec des icônes -->
-                            <button class="text-blue-500 hover:text-blue-700 p-1" aria-label="Modifier ${plant.name}">
+                            <button class="edit-btn text-blue-500 hover:text-blue-700 p-1" data-id="${plant.id}" aria-label="Modifier ${plant.name}">
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
                                 </svg>
@@ -129,4 +129,18 @@ export function resetPlantForm() {
     document.getElementById('plant-form').reset();
     document.querySelectorAll('.error-message').forEach(el => el.remove());
     document.querySelectorAll('.border-red-500').forEach(el => el.classList.remove('border-red-500'));
+}
+
+// Fonction pour modifier une plante
+export function fillFormForEdit(plant) {
+    document.getElementById('plant-name').value = plant.name;
+    document.getElementById('plant-scientific-name').value = plant.scientificName || '';
+    document.getElementById('plant-category').value = plant.category;
+    document.getElementById('plant-exposition').value = plant.exposition;
+    document.getElementById('plant-quantity').value = plant.quantity;
+    document.getElementById('plant-price').value = plant.price;
+    document.getElementById('plant-image').value = plant.image || '';
+
+    // Je change la modale
+    document.querySelector('#plant-modal h2').textContent = "Modifier la plante";
 }

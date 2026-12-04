@@ -1,5 +1,3 @@
-// import { openModal, closeModal, displayPlants, updateKPIs } from "./ui.js";
-
 export function calculateKPIs(plants) {
     const totalReferences = plants.length;
     const totalQuantity = plants.reduce((sum, plant) => sum + plant.quantity, 0);
@@ -15,7 +13,10 @@ export function filterAndSortPlants(plants, searchTerm, category, sortBy) {
 
     // J'applique la rechrche textuelle
     if (searchTerm) {
+        // j'utilise toLowercase pour matcher le terme recherché avec les noms
         const term = searchTerm.toLowerCase();
+
+        // filtrer pour retrouver le terme: soit c'est le nom soit c'est le nom scientific
         result = result.filter(plant =>
             plant.name.toLowerCase().includes(term) ||
             (plant.scientificName && plant.scientificName.toLowerCase().includes(term))
@@ -27,7 +28,7 @@ export function filterAndSortPlants(plants, searchTerm, category, sortBy) {
         result = result.filter(plant => plant.category === category);
     }
 
-    // J'applique le tri
+    // J'applique le tri suivant le cas demandé.
     result.sort((a,b) => {
         switch (sortBy) {
             case 'name-asc': return a.name.localeCompare(b.name);
@@ -48,18 +49,21 @@ export function validatePlantData(plant) {
 
     // Regex pour le nom : au moins 2 caractéres
     const nameRegex = /^[a-zA-ZÀ-ÿ\s-]{2,50}$/;
+
     if (!nameRegex.test(plant.name)) {
         errors.name = "Le nom doit contenir au moins 2 lettres (pas de chiffres).";
     }
 
     // Regex pour le prix : nombre positif, entier ou avec 1 ou 2 déciamles
     const priceRegex = /^\d+(\.\d{1,2})?$/;
+
     if(!priceRegex.test(plant.price) || parseFloat(plant.price) <= 0) {
-        errors.price = "Le prix doit être un nombre psoitif valide (ex: 15 ou 15.50).";
+        errors.price = "Le prix doit être un nombre positif valide (ex: 15 ou 15.50).";
     }
 
     // Regex pour la quantité : uniquement des chiffres entiers
     const quantityRegex = /^\d+$/;
+
     if (!quantityRegex.test(plant.quantity) || parseInt(plant.quantity) < 0) {
         errors.quantity = "La quantité doit être un entier positif.";
     }
@@ -72,5 +76,5 @@ export function validatePlantData(plant) {
         }
     }
 
-    return errors; // retourner un objet avec les erreurs et qui est vide si tout est bon
+    return errors; // retourner un objet avec les erreurs ou vide, si tout est bon
 }

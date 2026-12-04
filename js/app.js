@@ -1,16 +1,22 @@
+// J'importe les fonctions dont j'ai besoin depuis les autres fichiers js
 import { openModal, closeModal, displayPlants, updateKPIs, displayFormErrors, resetPlantForm } from "./ui.js";
 import { calculateKPIs, filterAndSortPlants, validatePlantData } from "./main.js";
 
 let plantsData = [];
 
+// Je vise l'input de recher pour pouvoir le manipuler
 const searchInput = document.getElementById('search-input');
+
+// Je vise la selection de categories
 const categoryFilter = document.getElementById('filter-category');
+
+// Je vise la selection du tri
 const sortOrder = document.getElementById('sort-order');
 
 // Fonction qui met à jour l'affichage
 function renderApp() {
 
-    // Je recupere les valeurs actuelles des filtres
+    // Je recupere les valeurs actuelles de la recherche et des filtres
     const searchTerm = searchInput.value;
     const category = categoryFilter.value;
     const sortBy = sortOrder.value;
@@ -22,6 +28,7 @@ function renderApp() {
     displayPlants(filteredPlants);
 }
 
+// Fonction async pour charger notre tableau de données plantsData
 async function loadPlants() {
     try {
         const response = await fetch('./data/plants.json');
@@ -100,4 +107,29 @@ plantForm.addEventListener('submit', (e) => {
     closeModal();
 
     console.log("Nouvelle plante ajoutée :", newPlant);
+});
+
+const plantsGrid = document.getElementById('plants-grid');
+
+plantsGrid.addEventListener('click', (e) => {
+    // Je verifie si l'element est un bouton de suppression
+    const deleteBtn = e.target.closest('.delete-btn');
+
+    if (deleteBtn) {
+        const plantId = deleteBtn.getAttribute('data-id');
+
+        // Demande de confirmation
+        const confirmDelete = confirm("Êtes-vous sûr de vouloir supprimer cette plante?");
+
+        if (confirmDelete) {
+            // Je filtre le tableau pour retirer la plante avec cet ID
+            plantsData = plantsData.filter(plant => plant.id !== plantId);
+
+            // Je mets à jour
+            renderApp();
+            updateKPIs(calculateKPIs(plantsData));
+
+            console.log("Plante supprimé. ID:", plantId);
+        }
+    }
 });

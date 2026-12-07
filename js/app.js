@@ -165,23 +165,40 @@ plantsGrid.addEventListener('click', (e) => {
     }
 });
 
-const WeatherBtn = document.getElementById('search-Weather-btn');
+const weatherBtn = document.getElementById('search-weather-btn');
 const cityInput = document.getElementById('city-input');
-const WeatherDisplay = document.getElementById('Weather-display');
+const weatherDisplay = document.getElementById('weather-display');
 
-WeatherBtn.addEventListener('click', async () => {
+weatherBtn.addEventListener('click', async () => {
     const city = cityInput.value.trim();
 
     if (!city) {
-        WeatherDisplay.innerHTML = `<p class="text-red-500">Vueillez saisir une ville.</p>`;
+        weatherDisplay.innerHTML = `<p class="text-red-500">Vueillez saisir une ville.</p>`;
         return;
     }
 
-    WeatherDisplay.innerHTML = `<p class="text-gray-500 animate-pulse">Chargement de la météo...</p>`;
+    weatherDisplay.innerHTML = `<p class="text-gray-500 animate-pulse">Chargement de la météo...</p>`;
 
     try {
+        const coords = await getCoordinates(city);
 
+        const weather = await getWeather(coords.lat, coords.lon);
+
+        let conseil = "";
+        if (weather.temperature > 30) conseil = "Forte chaleur : surveiller l'hydratation.";
+        else if (weather.rain > 0) conseil = "Risque de pluie : réduire l'arrosage extérieur.";
+        else conseil = "Condition normales, arrosage habituel.";
+
+        weatherDisplay.innerHTML = `
+            <div class="text-center">
+                <h3 class="text-lg font-bold text-gray-800">${coords.name}, ${coords.country}</h3>
+                <p class="text-3xl font-bold text-blue-600 mt-2">${weather.temperature}°C</p>
+                <p class="text-sm text-gray-600">Vent : ${weather.windspeed} km\/h</p>
+                <p class="text-sm text-gray-600">Précipitations : ${weather.rain || 0} mm</p>
+                <p class="mt-2 text-sm text-green text-gray-700 font-semibold bg-green-50 p-2 rounded">${conseil}</p>
+                </div>
+        `;
     } catch (error) {
-        WeatherDisplay.innerHTML = `<p class="text-red-500 font-bold">${error.message}</p>`;
+        weatherDisplay.innerHTML = `<p class="text-red-500 font-bold">${error.message}</p>`;
     }
 });

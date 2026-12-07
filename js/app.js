@@ -202,3 +202,13 @@ weatherBtn.addEventListener('click', async () => {
         weatherDisplay.innerHTML = `<p class="text-red-500 font-bold">${error.message}</p>`;
     }
 });
+
+// Une Meteo par defaut
+async function loadDefaultWeather() {
+    const cityInput = document.getElementById('city-input');
+    cityInput.value = "Safi";
+
+    document.getElementById('search-weather-input').click();
+}
+
+loadDefaultWeather();

@@ -235,7 +235,7 @@ async function fetchAndDisplayWeather(city) {
             errorMessage = error.message;
         }
 
-        weatherDisplay.innerHTML = `<p class="text-red-500 font-bold">${error.message}</p>`;
+        weatherDisplay.innerHTML = `<p class="text-red-500 font-bold">${errorMessage}</p>`;
     }
 }
 

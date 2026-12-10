@@ -18,7 +18,7 @@ export async function getCoordinates(cityName) {
 
 // Recuperer la meteo actuelle via Forecast
 export async function getWeather(lat, lon) {
-    const response = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current_weather=true`);
+    const response = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature,windspeed,precipitation`);
 
     if (!response.ok) {
         throw new Error("Erreur lors de la récupération météo");
@@ -26,5 +26,5 @@ export async function getWeather(lat, lon) {
 
     const data = await response.json();
 
-    return data.current_weather;
+    return data.current;
 }

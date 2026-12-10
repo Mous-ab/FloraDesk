@@ -32,6 +32,24 @@ function renderApp() {
 
 // Fonction async pour charger notre tableau de données plantsData
 async function loadPlants() {
+    // Si les données existent dans le localStorage
+    const localData = localStorage.getItem('floraDesk_plants');
+
+    if (localData) {
+        try {
+            // S'ils existent je les utilise
+            plantsData = JSON.parse(localData);
+            console.log("Données chargées depuis le localStorage");
+            renderApp();
+            updateKPIs(calculateKPIs(plantsData));
+            return; // Pas de besoin de fetch
+        } catch (e) {
+            console.error("Erreur de lecture localStorage, on recharge le JSON", e);
+            localStorage.removeItem('floraDesk_plants'); // Nettoyé si c'est corrompu
+        }
+    }
+
+    // Sinon je fetch normalement
     try {
         const response = await fetch('./data/plants.json');
 
@@ -42,9 +60,10 @@ async function loadPlants() {
         plantsData = data.plants;
 
         renderApp();
+        updateKPIs(calculateKPIs(plantsData));
 
-        const kpis = calculateKPIs(plantsData);
-        updateKPIs(kpis);
+        // const kpis = calculateKPIs(plantsData);
+        // updateKPIs(kpis);
 
     } catch (error) {
         console.error("Erreur", error.message);
@@ -120,6 +139,9 @@ plantForm.addEventListener('submit', (e) => {
     // Je mets tout à jour
     renderApp();
     updateKPIs(calculateKPIs(plantsData));
+
+    // Sauvegarde dans le localStorage
+    localStorage.setItem('floraDesk_plants', JSON.stringify(plantsData));
     resetPlantForm();
     closeModal();
 });
@@ -157,6 +179,9 @@ plantsGrid.addEventListener('click', (e) => {
             // Je mets à jour
             renderApp();
             updateKPIs(calculateKPIs(plantsData));
+
+            // Je sauvegarde dans le localStorage
+            localStorage.setItem('floraDesk_plants', JSON.stringify(plantsData));
 
             console.log("Plante supprimé. ID:", plantId);
         }

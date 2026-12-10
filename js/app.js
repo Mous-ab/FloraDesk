@@ -74,7 +74,6 @@ plantForm.addEventListener('submit', (e) => {
 
     // Je recupere les valeurs du formulaire
     const newPlant = {
-
         name: document.getElementById('plant-name').value.trim(),
         scientificName: document.getElementById('plant-scientific-name').value,
         category: document.getElementById('plant-category').value,
@@ -98,8 +97,7 @@ plantForm.addEventListener('submit', (e) => {
     if (editingPlantID) {
         // Mode Modification
         const index = plantsData.findIndex(p => String(p.id) === String(editingPlantID));
-
-        if (index !== -1) {
+     if (index !== -1) {
             newPlant.id = editingPlantID; // On garde le même ID
             newPlant.quantity = parseInt(newPlant.quantity);
             newPlant.price = parseFloat(newPlant.price);
@@ -113,7 +111,7 @@ plantForm.addEventListener('submit', (e) => {
         newPlant.price = parseFloat(newPlant.price);
         plantsData.push(newPlant);
         console.log("Nouvelle plante ajoutée :", newPlant);
-    }
+    }   
 
     // Je reinitialise l'etat d'edition
     editingPlantID = null;
@@ -165,17 +163,18 @@ plantsGrid.addEventListener('click', (e) => {
     }
 });
 
+// Gestion de la météo
 const weatherBtn = document.getElementById('search-weather-btn');
 const cityInput = document.getElementById('city-input');
 const weatherDisplay = document.getElementById('weather-display');
 
-weatherBtn.addEventListener('click', async () => {
-    const city = cityInput.value.trim();
-
+async function fetchAndDisplayWeather(city) {
     if (!city) {
         weatherDisplay.innerHTML = `<p class="text-red-500">Vueillez saisir une ville.</p>`;
         return;
     }
+
+    // const city = cityInput.value.trim();
 
     weatherDisplay.innerHTML = `<p class="text-gray-500 animate-pulse">Chargement de la météo...</p>`;
 
@@ -186,29 +185,41 @@ weatherBtn.addEventListener('click', async () => {
 
         let conseil = "";
         if (weather.temperature > 30) conseil = "Forte chaleur : surveiller l'hydratation.";
-        else if (weather.rain > 0) conseil = "Risque de pluie : réduire l'arrosage extérieur.";
+        else if (weather.precipitation > 0) conseil = "Risque de pluie : réduire l'arrosage extérieur.";
+        else if (weather.temperature <= 0) conseil = "Attention, Neige !!!"
         else conseil = "Condition normales, arrosage habituel.";
 
         weatherDisplay.innerHTML = `
             <div class="text-center">
-                <h3 class="text-lg font-bold text-gray-800">${coords.name}, ${coords.country}</h3>
-                <p class="text-3xl font-bold text-blue-600 mt-2">${weather.temperature}°C</p>
-                <p class="text-sm text-gray-600">Vent : ${weather.windspeed} km\/h</p>
-                <p class="text-sm text-gray-600">Précipitations : ${weather.rain || 0} mm</p>
-                <p class="mt-2 text-sm text-green text-gray-700 font-semibold bg-green-50 p-2 rounded">${conseil}</p>
+                    <h3 class="text-lg font-bold text-gray-800">${coords.name}, ${coords.country}</h3>
+                    <p class="text-3xl font-bold text-blue-600 mt-2">${weather.temperature}°C</p>
+                    <p class="text-sm text-gray-600">Vent : ${weather.windspeed} km\/h</p>
+                    <p class="text-sm text-gray-600">Précipitations : ${weather.precipitation || 0} mm</p>
+                    <p class="mt-2 text-sm text-green text-gray-700 font-semibold bg-green-50 p-2 rounded">${conseil}</p>
                 </div>
         `;
+
+        localStorage.setItem('floraDesk_city', city);
+
     } catch (error) {
+        let errorMessage = "Une erreur est survenue.";
+
+        if (error.message.includes("Failed to fetch") || !navigator.onLine) {
+            errorMessage = "Erreur de connexion. Vueillez vérifier votre réseau."
+        } else if (error.message.includes("Ville introuvable")) {
+            errorMessage = error.message;
+        }
+
         weatherDisplay.innerHTML = `<p class="text-red-500 font-bold">${error.message}</p>`;
     }
-});
-
-// Une Meteo par defaut
-async function loadDefaultWeather() {
-    const cityInput = document.getElementById('city-input');
-    cityInput.value = "Safi";
-
-    document.getElementById('search-weather-input').click();
 }
 
-loadDefaultWeather();
+weatherBtn.addEventListener('click', () => {
+    fetchAndDisplayWeather(cityInput.value.trim());
+});
+
+// Chargement de la Meteo par defaut
+// Je recupere la ville sauvé ou Safi par defaut
+const savedCity = localStorage.getItem('floraDesk_city') || "Safi";
+cityInput.value = savedCity;
+fetchAndDisplayWeather(savedCity);
